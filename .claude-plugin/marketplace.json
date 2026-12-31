@@ -40,15 +40,7 @@
         "north-star-metric",
         "product-market-fit"
       ],
-      "source": "./",
-      "strict": false,
-      "skills": [
-        "./jobs-to-be-done",
-        "./negotiation",
-        "./mom-test",
-        "./monetizing-innovation",
-        "./lean-analytics"
-      ]
+      "source": "./plugins/product-strategy"
     },
     {
       "name": "ux-design",
@@ -84,21 +76,7 @@
         "microinteractions",
         "usability-audit"
       ],
-      "source": "./",
-      "strict": false,
-      "skills": [
-        "./refactoring-ui",
-        "./ios-hig-design",
-        "./ux-heuristics",
-        "./hooked-ux",
-        "./improve-retention",
-        "./web-typography",
-        "./top-design",
-        "./design-everyday-things",
-        "./lean-ux",
-        "./microinteractions",
-        "./steve-jobs-design-review"
-      ]
+      "source": "./plugins/ux-design"
     },
     {
       "name": "marketing-cro",
@@ -126,15 +104,7 @@
         "go-viral",
         "homepage-copy"
       ],
-      "source": "./",
-      "strict": false,
-      "skills": [
-        "./cro-methodology",
-        "./storybrand-messaging",
-        "./scorecard-marketing",
-        "./contagious",
-        "./one-page-marketing"
-      ]
+      "source": "./plugins/marketing-cro"
     },
     {
       "name": "sales-influence",
@@ -162,14 +132,7 @@
         "objection-handling",
         "pricing"
       ],
-      "source": "./",
-      "strict": false,
-      "skills": [
-        "./influence-psychology",
-        "./predictable-revenue",
-        "./made-to-stick",
-        "./hundred-million-offers"
-      ]
+      "source": "./plugins/sales-influence"
     },
     {
       "name": "product-innovation",
@@ -195,16 +158,7 @@
         "product-discovery",
         "empowered-teams"
       ],
-      "source": "./",
-      "strict": false,
-      "skills": [
-        "./lean-startup",
-        "./design-sprint",
-        "./design-everyday-things",
-        "./inspired-product",
-        "./continuous-discovery",
-        "./37signals-way"
-      ]
+      "source": "./plugins/product-innovation"
     },
     {
       "name": "strategy-growth",
@@ -235,16 +189,7 @@
         "category-creation",
         "annual-planning"
       ],
-      "source": "./",
-      "strict": false,
-      "skills": [
-        "./crossing-the-chasm",
-        "./blue-ocean-strategy",
-        "./traction-eos",
-        "./obviously-awesome",
-        "./good-strategy-bad-strategy",
-        "./cold-start-problem"
-      ]
+      "source": "./plugins/strategy-growth"
     },
     {
       "name": "team-motivation",
@@ -274,12 +219,7 @@
         "performance-review",
         "delegation"
       ],
-      "source": "./",
-      "strict": false,
-      "skills": [
-        "./drive-motivation",
-        "./high-output-management"
-      ]
+      "source": "./plugins/team-motivation"
     },
     {
       "name": "code-craftsmanship",
@@ -320,18 +260,7 @@
         "autonomy-ladder",
         "agentic-engineering"
       ],
-      "source": "./",
-      "strict": false,
-      "skills": [
-        "./clean-code",
-        "./refactoring-patterns",
-        "./software-design-philosophy",
-        "./pragmatic-programmer",
-        "./domain-driven-design",
-        "./working-with-legacy-code",
-        "./technical-documentation",
-        "./harness-audit"
-      ]
+      "source": "./plugins/code-craftsmanship"
     },
     {
       "name": "systems-architecture",
@@ -363,16 +292,7 @@
         "core-web-vitals",
         "sql-or-nosql"
       ],
-      "source": "./",
-      "strict": false,
-      "skills": [
-        "./ddia-systems",
-        "./system-design",
-        "./clean-architecture",
-        "./release-it",
-        "./high-perf-browser",
-        "./team-topologies"
-      ]
+      "source": "./plugins/systems-architecture"
     },
     {
       "name": "metaskills",
@@ -412,25 +332,7 @@
         "scoring",
         "evaluator-optimizer"
       ],
-      "source": "./",
-      "strict": false,
-      "skills": [
-        "./create-business",
-        "./create-website",
-        "./create-app",
-        "./improve-business",
-        "./improve-website",
-        "./improve-app",
-        "./grow-business",
-        "./grow-website",
-        "./grow-app",
-        "./improve-code-quality",
-        "./remove-technical-debt",
-        "./design-code-architecture",
-        "./conversion-optimization",
-        "./architecture-optimization",
-        "./hillclimb"
-      ]
+      "source": "./plugins/metaskills"
     }
   ]
 }

@@ -6,7 +6,7 @@ This is a collection of 67 agent skills for Claude, Claude Code, Claude Cowork, 
 
 ## Repository Structure
 
-Every packaged format is **generated from `.claude-plugin/marketplace.json`** by `scripts/generate-plugins.sh`: same 10 collections, same skill membership, versions tracked automatically.
+Every packaged format is **generated from `.claude-plugin/marketplace.json` and `scripts/collections.json`** (the skills in each collection) by `scripts/generate-plugins.sh`: same 10 collections, same skill membership, versions tracked automatically.
 
 - `plugins/<collection>/`: one self-contained plugin per collection, plus the all-in-one `plugins/wondelai-skills/`. Each carries an [Agent Plugins](https://agent-plugins.org/) `plugin.json` (with the ChatGPT/Codex listing under `extensions["com.openai"]`), a `.codex-plugin/` manifest (collections only), a `.claude-plugin/` manifest, README, LICENSE, SECURITY.md and icon, which the plugin directories require.
 - `.agents/plugins/`, `.cursor-plugin/` and `.grok-plugin/`: marketplace files for Codex, Cursor and Grok Build.
@@ -100,7 +100,7 @@ The 14 metaskills (create/improve/grow × business/website/app, improve-code-qua
    - Add row to "Available Skills" table
    - Add "Skill Details" section (description, About the author, Use when, Example prompts)
    - Add to "Copyright & Disclaimer" section
-5. Add the skill's path to `.claude-plugin/marketplace.json` under the appropriate plugin collection (add the `./skill-name` entry only — do **not** hand-pick a version; see Versioning Policy), and update that collection's `description` if its count or scope changed
+5. Add the skill's name to `scripts/collections.json` under the appropriate plugin collection, and update that collection's `description` in `.claude-plugin/marketplace.json` (do **not** hand-pick a version; see Versioning Policy) if its count or scope changed
 6. Run `scripts/sync-ide-skills.sh` — regenerates the IDE mirrors (`.claude/.cursor/.windsurf/.pi/.agents`) **and** the plugin trees (`plugins/` + `.agents/plugins/` — Codex and Agent Plugins formats, including the `wondelai-skills` bundle). These are generated; never hand-edit them.
 7. If the skill's Quick Diagnostic can judge a document, artifact, or UI, add it to the routing table in `hillclimb/references/lenses.md`.
 8. Sync the landing site. The README links every skill to `https://skills.wondel.ai/skills/<slug>/`, and that page exists only after the skill is added to the `skills-landing` repo (`src/data/`, synced by hand) and the site is deployed from there with `bun run deploy`. Until then the link returns 404.

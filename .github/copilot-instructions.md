@@ -29,4 +29,4 @@ All skills must comply with the OpenAgentSkills specification: https://agentskil
 
 ## Marketplace
 
-When adding new skills, update both `README.md` and `.claude-plugin/marketplace.json` to include the skill in an appropriate plugin collection.
+When adding new skills, update both `README.md` and `scripts/collections.json` to include the skill in an appropriate plugin collection.
