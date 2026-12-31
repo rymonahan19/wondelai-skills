@@ -5,8 +5,11 @@
 # so Codex users and any Agent Plugins-conforming client get the same
 # collections.
 #
-# SINGLE SOURCE OF TRUTH: .claude-plugin/marketplace.json (collections, skill
-# membership, versions, metadata). This script regenerates, from it:
+# SOURCES OF TRUTH: .claude-plugin/marketplace.json (collections, versions,
+# metadata) and scripts/collections.json (which skills each collection holds).
+# The membership is a separate file because claude.ai installs each collection
+# from plugins/<collection>/, where the skills are found under skills/.
+# This script regenerates, from them:
 #
 #   plugins/<collection>/plugin.json                 # Agent Plugins v1.0.0 manifest, with the
 #                                                    #   ChatGPT/Codex listing under extensions
@@ -48,7 +51,8 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO_ROOT"
 
-SRC=".claude-plugin/marketplace.json"
+MARKETPLACE=".claude-plugin/marketplace.json"
+COLLECTIONS="scripts/collections.json"
 PLUGINS_DIR="plugins"
 MP_DIR=".agents/plugins"
 MP="$MP_DIR/marketplace.json"
@@ -60,8 +64,20 @@ SITE="https://skills.wondel.ai"
 AP_SCHEMA="https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 BUNDLE_NAME="wondelai-skills"
 
-[[ -f "$SRC" ]] || { echo "Error: $SRC not found (run from the skills repo root)" >&2; exit 1; }
+for f in "$MARKETPLACE" "$COLLECTIONS"; do
+  [[ -f "$f" ]] || { echo "Error: $f not found (run from the skills repo root)" >&2; exit 1; }
+done
 command -v jq >/dev/null || { echo "Error: jq is required" >&2; exit 1; }
+
+# Work from the marketplace with each collection's skill list merged in.
+SRC="$(mktemp)"
+trap 'rm -f "$SRC"' EXIT
+jq --slurpfile c "$COLLECTIONS" '
+  ([.plugins[].name] - ($c[0] | keys)) as $missing
+  | (($c[0] | keys) - [.plugins[].name]) as $extra
+  | if $missing + $extra != [] then
+      error("collections.json and marketplace.json differ: \($missing + $extra | join(", "))")
+    else .plugins |= map(.skills = $c[0][.name]) end' "$MARKETPLACE" > "$SRC"
 
 # The all-in-one bundle shares the plugins/ namespace with the collections.
 jq -e --arg b "$BUNDLE_NAME" '[.plugins[].name] | index($b) == null' "$SRC" >/dev/null \

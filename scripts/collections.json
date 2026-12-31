@@ -1,0 +1,90 @@
+{
+  "product-strategy": [
+    "jobs-to-be-done",
+    "negotiation",
+    "mom-test",
+    "monetizing-innovation",
+    "lean-analytics"
+  ],
+  "ux-design": [
+    "refactoring-ui",
+    "ios-hig-design",
+    "ux-heuristics",
+    "hooked-ux",
+    "improve-retention",
+    "web-typography",
+    "top-design",
+    "design-everyday-things",
+    "lean-ux",
+    "microinteractions",
+    "steve-jobs-design-review"
+  ],
+  "marketing-cro": [
+    "cro-methodology",
+    "storybrand-messaging",
+    "scorecard-marketing",
+    "contagious",
+    "one-page-marketing"
+  ],
+  "sales-influence": [
+    "influence-psychology",
+    "predictable-revenue",
+    "made-to-stick",
+    "hundred-million-offers"
+  ],
+  "product-innovation": [
+    "lean-startup",
+    "design-sprint",
+    "design-everyday-things",
+    "inspired-product",
+    "continuous-discovery",
+    "37signals-way"
+  ],
+  "strategy-growth": [
+    "crossing-the-chasm",
+    "blue-ocean-strategy",
+    "traction-eos",
+    "obviously-awesome",
+    "good-strategy-bad-strategy",
+    "cold-start-problem"
+  ],
+  "team-motivation": [
+    "drive-motivation",
+    "high-output-management"
+  ],
+  "code-craftsmanship": [
+    "clean-code",
+    "refactoring-patterns",
+    "software-design-philosophy",
+    "pragmatic-programmer",
+    "domain-driven-design",
+    "working-with-legacy-code",
+    "technical-documentation",
+    "harness-audit"
+  ],
+  "systems-architecture": [
+    "ddia-systems",
+    "system-design",
+    "clean-architecture",
+    "release-it",
+    "high-perf-browser",
+    "team-topologies"
+  ],
+  "metaskills": [
+    "create-business",
+    "create-website",
+    "create-app",
+    "improve-business",
+    "improve-website",
+    "improve-app",
+    "grow-business",
+    "grow-website",
+    "grow-app",
+    "improve-code-quality",
+    "remove-technical-debt",
+    "design-code-architecture",
+    "conversion-optimization",
+    "architecture-optimization",
+    "hillclimb"
+  ]
+}
